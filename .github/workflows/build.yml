@@ -13,10 +13,9 @@ jobs:
         with:
           gradle-version: 8.11.1
       - run: |
-          ls -la
           unzip -o "*.zip"
           cd GlassPhone
-          gradle assembleDebug
+          gradle assembleDebug > log.txt 2>&1 || { echo "==== ERRORS ===="; grep -E -A4 "^e:|error:|What went wrong" log.txt | head -80; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: GlassPhone-apk
